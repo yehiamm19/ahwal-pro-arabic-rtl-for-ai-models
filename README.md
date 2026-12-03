@@ -80,7 +80,7 @@
 
 1. قم بتحميل المشروع أو استنساخه:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/ahwal-rtl-ai-models.git
+   git clone https://github.com/yehiamm19/ahwal-pro-arabic-rtl-for-ai-models.git
    ```
 2. افتح صفحة الإضافات في المتصفح: `chrome://extensions`
 3. فعّل **وضع المطور (Developer mode)** من الزاوية العلوية.
