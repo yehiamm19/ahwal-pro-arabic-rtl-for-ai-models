@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احول - مساعد RTL لنماذج الذكاء الاصطناعي</title>
+    <link href="assets/css/popup.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0B0F19;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.95);
+            --primary: #0ea5e9;
+            --primary-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            width: 400px;
+            background: linear-gradient(135deg, #0B0F19 0%, #1e293b 100%);
+            color: var(--text-main);
+            font-family: 'Estedad', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .popup-container {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .popup-header {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-link img {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 0 10px rgba(14,165,233,0.5));
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            margin: 4px 0 0 0;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 16px;
+        }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        
+        .tool-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .tool-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-info img {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .tool-info span {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+        }
+
+        .tool-card a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            display: inline-block;
+        }
+        
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid var(--border-color);
+            transition: .3s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 2px;
+            bottom: 2px;
+            background-color: var(--text-muted);
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(16px);
+            background-color: white;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+        }
+
+        .tools-more {
+            padding: 0 16px 16px 16px;
+        }
+
+        .tools-more-title {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding: 0 4px;
+        }
+
+        .tools-more__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+        .quick-settings {
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--border-color);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quick-checkboxes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quick-checkboxes label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .quick-checkboxes input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+        }
+
+        .action-btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .action-btn-outline:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+        }
+
+        .footer-section {
+            background: rgba(11, 15, 25, 0.8);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .profile-info h3 { margin: 0; font-size: 13px; color: var(--text-main); }
+        .profile-info p { margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="popup-header">
+            <a href="https://1dm.ir/hamdast/" class="logo-link">
+                <img src="assets/image/hamdast/logo_!.png" alt="احول">
+            </a>
+            <div>
+                <h2 class="header-title">احول الاحترافية</h2>
+                <p class="header-subtitle">التحكم المطلق بذكاء المنصات</p>
+            </div>
+        </div>
+
+        <!-- Main Tools Grid -->
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-info">
+                    <img src="assets/image/logo/chatgpt.svg" alt="ChatGPT">
+                    <a href="https://chatgpt.com" target="_blank">ChatGPT</a>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="chatgpt-toggle" class="site-toggle" data-site="chatgpt.com" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="tool-card">
+                <div class="tool-info">
+                    <img src="assets/image/logo/claude.svg" alt="Claude">
+                    <a href="https://claude.ai" target="_blank">Claude</a>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="claude-toggle" class="site-toggle" data-site="claude.ai" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="tool-card">
+                <div class="tool-info">
+                    <img src="assets/image/logo/gemini.svg" alt="Gemini">
+                    <a href="https://gemini.google.com" target="_blank">Gemini</a>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="gemini-toggle" class="site-toggle" data-site="gemini.google.com" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="tool-card">
+                <div class="tool-info">
+                    <img src="assets/image/logo/deepseek-color.svg" alt="DeepSeek">
+                    <a href="https://chat.deepseek.com" target="_blank">DeepSeek</a>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="deepseek-toggle" class="site-toggle" data-site="chat.deepseek.com" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Other Tools -->
+        <div class="tools-more">
+            <div class="tools-more-title">منصات أخرى مدعومة بذكاء</div>
+            <div class="tools-more__grid">
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/copilot.svg" alt="Copilot"><a href="https://copilot.microsoft.com" target="_blank">Copilot</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="copilot-toggle" class="site-toggle" data-site="copilot.microsoft.com" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/perplexity.svg" alt="Perplexity"><a href="https://perplexity.ai" target="_blank">Perplexity</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="perplexity-toggle" class="site-toggle" data-site="perplexity.ai" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/qwen-color.svg" alt="Qwen"><a href="https://qwen.ai" target="_blank">Qwen</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="qwen-toggle" class="site-toggle" data-site="qwen.ai" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/manus.svg" alt="Manus"><a href="https://manus.im" target="_blank">Manus</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="manus-toggle" class="site-toggle" data-site="manus.im" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/aistudio.svg" alt="AI Studio"><a href="https://aistudio.google.com" target="_blank">AI Studio</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="aistudio-toggle" class="site-toggle" data-site="aistudio.google.com" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/poe.svg" alt="Poe"><a href="https://poe.com" target="_blank">Poe</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="poe-toggle" class="site-toggle" data-site="poe.com" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/grok.svg" alt="Grok"><a href="https://grok.com" target="_blank">Grok</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="grok-toggle" class="site-toggle" data-site="grok.com" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><img src="assets/image/logo/zai.svg" alt="Z.ai"><a href="https://chat.z.ai" target="_blank">Z.ai</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="zai-toggle" class="site-toggle" data-site="chat.z.ai" checked><span class="slider"></span></label>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-info"><span>B</span><a href="https://www.bing.com" target="_blank">Bing</a></div>
+                    <label class="toggle-switch"><input type="checkbox" id="bing-toggle" class="site-toggle" data-site="bing.com" checked><span class="slider"></span></label>
+                </div>
+                <!-- Mistral -->
+                <div class="tool-card">
+                    <div class="tool-info">
+                        <span style="background:#f59e0b; border-radius:4px; color:#fff;">M</span>
+                        <a href="https://mistral.ai" target="_blank">Mistral</a>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="mistral-toggle" class="site-toggle" data-site="mistral.ai" checked><span class="slider"></span></label>
+                </div>
+
+                <!-- Hugging Face -->
+                <div class="tool-card">
+                    <div class="tool-info">
+                        <span style="background:#fbbf24; border-radius:4px; color:#000;">HF</span>
+                        <a href="https://huggingface.co" target="_blank">Hugging Face</a>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="huggingface-toggle" class="site-toggle" data-site="huggingface.co" checked><span class="slider"></span></label>
+                </div>
+
+                <!-- Cohere -->
+                <div class="tool-card">
+                    <div class="tool-info">
+                        <span style="background:#10b981; border-radius:4px; color:#fff;">C</span>
+                        <a href="https://cohere.com" target="_blank">Cohere</a>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="cohere-toggle" class="site-toggle" data-site="cohere.com" checked><span class="slider"></span></label>
+                </div>
+
+                <!-- Muse AI (Meta) -->
+                <div class="tool-card">
+                    <div class="tool-info">
+                        <span style="background:#0668E1; border-radius:4px; color:#fff;">μ</span>
+                        <a href="https://muse.ai" target="_blank">Muse AI</a>
+                    </div>
+                    <label class="toggle-switch"><input type="checkbox" id="muse-toggle" class="site-toggle" data-site="muse.ai" checked><span class="slider"></span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Settings & Actions -->
+        <div class="quick-settings">
+            <div class="quick-checkboxes">
+                <label><input type="checkbox" id="popup-lite"> 🎨 الوضع الخفيف السريع</label>
+                <label><input type="checkbox" id="popup-night"> 🌙 زيادة السطوع الليلي</label>
+            </div>
+            <a href="#" id="open-options" class="action-btn">⚙️ إعدادات متقدمة</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <div class="profile-info">
+                <h3>احول PRO v1.2.4</h3>
+                <p>تصميم وتطوير: يحيى (yehia4work)</p>
+            </div>
+            <a href="mailto:yehia4work@gmail.com?subject=احول%20PRO" target="_blank" class="action-btn action-btn-outline" style="padding: 6px 12px; font-size: 11px;">📧 إبلاغ/اقتراح</a>
+        </div>
+    </div>
+    <script src="assets/js/popup.js"></script>
+</body>
+</html>

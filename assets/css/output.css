@@ -1,0 +1,1668 @@
+.hamdast-color-primary {
+  color: #027390;
+}
+
+.hamdast-copyright {
+  text-align: center;
+  display: block;
+  margin-top: 5px;
+  margin-top: 5px;
+  direction: rtl;
+  width: 100%;
+}
+
+.hamdast-copyright a {
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #aaa;
+}
+
+.hamdast-feedback {
+  text-align: center;
+  display: block;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  direction: rtl;
+  width: 100%;
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-feedback a {
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  color: #cdd9e8;
+}
+
+.hamdast-night-mode [data-hamdast-processed],
+.hamdast-night-mode [data-hamdast-dir] {
+  color: #e5e7eb !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   HAMDAST LOADING INDICATOR — Minimal Glassmorphism Badge
+   ══════════════════════════════════════════════════════ */
+#hamdast-loading-badge {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  background: rgba(10, 12, 20, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  font-family: 'Estedad', 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(226, 232, 240, 0.72);
+  direction: rtl;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.85;
+  animation: hamdast-badge-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+  transition: opacity 0.3s ease;
+}
+
+/* Exit state: fade + slide right */
+#hamdast-loading-badge.hamdast-badge-hiding {
+  animation: hamdast-badge-out 0.35s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes hamdast-badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hamdast-badge-out {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.95);
+  }
+}
+
+/* Spinner ring — subtle gradient */
+#hamdast-loading-badge .hbadge-spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.06);
+  border-top-color: rgba(99, 179, 237, 0.75);
+  border-right-color: rgba(129, 140, 248, 0.45);
+  border-radius: 50%;
+  animation: hamdast-spin 0.8s linear infinite;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+@keyframes hamdast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Icon */
+#hamdast-loading-badge .hbadge-icon {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+/* Text */
+#hamdast-loading-badge .hbadge-text {
+  font-size: 11.5px;
+  color: rgba(203, 213, 225, 0.85);
+  white-space: nowrap;
+}
+
+/* Accent dot — hidden by default, kept for API compat */
+#hamdast-loading-badge .hbadge-dot {
+  display: none;
+}
+
+/* Chat blocks — each paragraph/list has its own direction */
+[data-hamdast-dir] {
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-ltr,
+[data-hamdast-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-rtl,
+[data-hamdast-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-mixed {
+  unicode-bidi: isolate !important;
+  text-rendering: optimizeSpeed;
+}
+
+.hamdast-bidi-run {
+  unicode-bidi: isolate;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+.hamdast-bidi-run[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.hamdast-bidi-run[dir="rtl"] {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+[data-hamdast-mixed="1"] {
+  word-spacing: normal;
+  letter-spacing: inherit;
+}
+
+/* Lists — marker spacing + direction (bullet/number not overlapping text) */
+.hamdast-li,
+li[data-hamdast-dir] {
+  list-style-position: outside !important;
+  unicode-bidi: isolate !important;
+}
+
+/* LTR list item */
+li[data-hamdast-dir="ltr"],
+.hamdast-li.hamdast-ltr,
+.hamdast-li[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  padding-left: 0.75em !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* RTL list item */
+li[data-hamdast-dir="rtl"],
+.hamdast-li.hamdast-rtl,
+.hamdast-li[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  padding-right: 0.75em !important;
+  padding-left: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* LTR list container */
+.hamdast-list.hamdast-ltr,
+.hamdast-list[dir="ltr"],
+ol[data-hamdast-dir="ltr"],
+ul[data-hamdast-dir="ltr"] {
+  direction: ltr !important;
+  padding-left: 2.25em !important;
+  padding-right: 0 !important;
+  margin-left: 0.5em !important;
+  margin-right: 0 !important;
+  list-style-position: outside !important;
+}
+
+/* RTL list container */
+.hamdast-list.hamdast-rtl,
+.hamdast-list[dir="rtl"],
+ol[data-hamdast-dir="rtl"],
+ul[data-hamdast-dir="rtl"] {
+  direction: rtl !important;
+  padding-right: 2.25em !important;
+  padding-left: 0 !important;
+  margin-right: 0.5em !important;
+  margin-left: 0 !important;
+  list-style-position: outside !important;
+}
+
+/* Ordered list markers: 1. not .1 for English */
+ol[data-hamdast-dir="ltr"]>li,
+ol[dir="ltr"].hamdast-list>li {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+ol[data-hamdast-dir="rtl"]>li,
+ol[dir="rtl"].hamdast-list>li {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+}
+
+:root {
+  --hamdast-font-family: "Estedad", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL SIDEBAR/NAV PROTECTION
+   Allows the sidebar, navigation, header, and menus to keep their native layout.
+   Only formats the elements explicitly targeted by the bidi engine (like conversation titles).
+   ═══════════════════════════════════════════════════════ */
+nav [data-hamdast-dir="rtl"],
+aside [data-hamdast-dir="rtl"],
+.sidebar [data-hamdast-dir="rtl"],
+.side-bar [data-hamdast-dir="rtl"],
+[role='navigation'] [data-hamdast-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+nav [data-hamdast-dir="ltr"],
+aside [data-hamdast-dir="ltr"],
+.sidebar [data-hamdast-dir="ltr"],
+.side-bar [data-hamdast-dir="ltr"],
+[role='navigation'] [data-hamdast-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Ensure sidebar elements keep their native direction and layout alignment */
+nav *,
+nav[dir="rtl"] *,
+nav[dir="ltr"] *,
+aside *,
+aside[dir="rtl"] *,
+aside[dir="ltr"] *,
+[role='navigation'] *,
+[role='navigation'][dir="rtl"] *,
+[role='navigation'][dir="ltr"] *,
+[role='menu'] *,
+[role='menu'][dir="rtl"] *,
+[role='menu'][dir="ltr"] *,
+[role='menubar'] *,
+[role='menubar'][dir="rtl"] *,
+[role='menubar'][dir="ltr"] *,
+[role='complementary'] *,
+[role='complementary'][dir="rtl"] *,
+[role='complementary'][dir="ltr"] *,
+.sidebar *,
+.side-bar *,
+.navigation *,
+.nav *,
+.menu *,
+header *,
+header[dir="rtl"] *,
+header[dir="ltr"] *,
+[role='banner'] *,
+[role='banner'][dir="rtl"] *,
+[role='banner'][dir="ltr"] *,
+[role='toolbar'] *,
+[role='toolbar'][dir="rtl"] *,
+[role='toolbar'][dir="ltr"] *,
+.toolbar *,
+.mdc-top-app-bar * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+/* Protect Google/Material/Luminous symbols and icons — keep direction LTR without overriding their native font-family or alignment */
+gds-icon,
+.gds-icon,
+[class*='gds-icon'],
+.google-symbols,
+.google-symbols-outlined,
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons,
+mat-icon,
+gmat-icon,
+[class*='material-symbols'],
+[class*='material-icons'],
+[class*='GoogleSymbols'],
+[class*='google-symbols'],
+[class*='lumi-symbols'],
+[class*='luminous-symbols'] {
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+}
+
+/* Keep inline SVGs and images LTR without breaking alignment or overflow clipping */
+svg,
+img {
+  direction: ltr;
+  unicode-bidi: normal;
+}
+
+
+/* ChatGPT */
+:root {
+  --sidebar-mask: linear-gradient(-90deg,
+      #000,
+      #000 84%,
+      transparent 89%,
+      transparent) !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ChatGPT - RTL/LTR Smart Direction + Sidebar Fix
+   ═══════════════════════════════════════════════════════ */
+.hamdast-chatgpt {
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-chatgpt .rtl\:items-start {
+  align-items: start;
+}
+
+.hamdast-chatgpt .katex {
+  direction: ltr;
+  font-family: var(--hamdast-font-family);
+  display: inline-block;
+}
+
+.hamdast-chatgpt code {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+}
+
+/* ChatGPT: RTL only when JS explicitly marks the element */
+.hamdast-chatgpt [data-hamdast-dir="rtl"],
+.hamdast-chatgpt [dir="rtl"][data-hamdast-processed] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+/* ChatGPT: LTR stays LTR */
+.hamdast-chatgpt [data-hamdast-dir="ltr"],
+.hamdast-chatgpt [dir="ltr"][data-hamdast-processed] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+/* ChatGPT: Input box */
+.hamdast-chatgpt #prompt-textarea[dir="rtl"],
+.hamdast-chatgpt [contenteditable='true'][id='prompt-textarea'][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.hamdast-chatgpt #prompt-textarea[dir="ltr"],
+.hamdast-chatgpt [contenteditable='true'][id='prompt-textarea'][dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* ChatGPT: Code blocks always LTR */
+.hamdast-chatgpt pre,
+.hamdast-chatgpt code,
+.hamdast-chatgpt kbd,
+.hamdast-chatgpt samp {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace !important;
+}
+
+/* ChatGPT: Tables */
+.hamdast-chatgpt article table {
+  direction: rtl !important;
+}
+
+.hamdast-chatgpt article table th:first-child {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0.375rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.hamdast-chatgpt article table th:last-child {
+  border-left-width: 1px;
+  border-top-left-radius: 0.375rem;
+  border-top-right-radius: 0 !important;
+}
+
+.hamdast-chatgpt article table tr:last-child td:last-child {
+  border-bottom-right-radius: 0 !important;
+  border-bottom-left-radius: 0.375rem;
+}
+
+.hamdast-chatgpt article table td {
+  border-left-width: 1px !important;
+}
+
+.hamdast-chatgpt article table td:first-child {
+  border-right-width: 1px !important;
+}
+
+.hamdast-chatgpt article table td,
+.hamdast-chatgpt article table th {
+  text-align: center;
+}
+
+/* ── ChatGPT SIDEBAR: Force LTR (critical fix) ─────────────────────────────────
+   Never use direction:unset on sidebar — it inherits RTL from parent.
+   Always force direction:ltr to keep sidebar layout intact.
+   ───────────────────────────────────────────────────────────────────────── */
+.hamdast-chatgpt nav,
+.hamdast-chatgpt nav *,
+.hamdast-chatgpt aside,
+.hamdast-chatgpt aside *,
+.hamdast-chatgpt header,
+.hamdast-chatgpt header *,
+.hamdast-chatgpt [role='navigation'],
+.hamdast-chatgpt [role='navigation'] *,
+.hamdast-chatgpt [role='menu'],
+.hamdast-chatgpt [role='menu'] *,
+.hamdast-chatgpt [role='banner'],
+.hamdast-chatgpt [role='banner'] * {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: var(--hamdast-font-family) !important;
+}
+
+/* End ChatGPT */
+
+/* Copilot */
+
+.hamdast-copilot {
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-copilot .font-mono {
+  direction: ltr !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+/* .hamdast-copilot #userInput[dir="rtl"] {
+  direction: rtl;
+} */
+
+/* Protect menus and navigation from direction changes - Copilot */
+.hamdast-chatgpt nav,
+.hamdast-copilot nav,
+.hamdast-copilot nav *,
+.hamdast-copilot aside,
+.hamdast-copilot aside *,
+.hamdast-copilot [role='navigation'],
+.hamdast-copilot [role='navigation'] *,
+.hamdast-copilot [role='menu'],
+.hamdast-copilot [role='menu'] *,
+.hamdast-copilot header,
+.hamdast-copilot header *,
+.hamdast-copilot [role='banner'],
+.hamdast-copilot [role='banner'] * {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+.hamdast-copilot [data-content="user-message"] {
+  flex-direction: row;
+  direction: rtl !important;
+}
+
+.hamdast-copilot div[data-content="ai-message"] {
+  direction: rtl;
+}
+
+.hamdast-copilot div[data-content="ai-message"] table td,
+.hamdast-copilot div[data-content="ai-message"] table th {
+  text-align: center;
+}
+
+.hamdast-copilot code,
+.hamdast-copilot kbd,
+.hamdast-copilot samp,
+.hamdast-copilot pre {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+}
+
+/* End Copilot */
+
+/* Perplexity */
+
+:root {
+  --font-fk-grotesk-neue: var(--hamdast-font-family);
+}
+
+.hamdast-perplexity {
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-perplexity table * {
+  text-align: center;
+}
+
+.hamdast-perplexity span.w-full.overflow-hidden.whitespace-nowrap {
+  mask-image: none !important;
+}
+
+.hamdast-perplexity .font-sans,
+.hamdast-perplexity .font-display,
+.hamdast-perplexity .\!font-display,
+.hamdast-perplexity p,
+.hamdast-perplexity h1,
+.hamdast-perplexity h2,
+.hamdast-perplexity h3,
+.hamdast-perplexity h4,
+.hamdast-perplexity h5,
+.hamdast-perplexity h6,
+.hamdast-perplexity li,
+.hamdast-perplexity a,
+.hamdast-perplexity ul,
+.hamdast-perplexity span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-perplexity div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-perplexity table,
+.hamdast-perplexity th,
+.hamdast-perplexity td,
+.hamdast-perplexity tr {
+  font-family: var(--hamdast-font-family), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica Neue, Arial,
+    "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji" !important;
+}
+
+.hamdast-perplexity .font-display,
+.hamdast-perplexity .\!font-display {
+  line-height: 1.5;
+}
+
+.hamdast-perplexity .font-sans {
+  line-height: 2;
+}
+
+.hamdast-perplexity .space-x-sm> :not([hidden])~ :not([hidden]) {
+  margin-right: 7px;
+}
+
+.hamdast-perplexity .grid-cols-12>.col-span-8 pre {
+  direction: ltr;
+}
+
+.hamdast-perplexity .font-mono {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-perplexity [dir="rtl"],
+.hamdast-perplexity [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Protect menus and navigation from direction changes - Perplexity */
+.hamdast-perplexity nav,
+.hamdast-perplexity aside,
+.hamdast-perplexity [role='navigation'],
+.hamdast-perplexity [role='menu'],
+.hamdast-perplexity header,
+.hamdast-perplexity [role='banner'],
+.hamdast-perplexity nav *,
+.hamdast-perplexity aside *,
+.hamdast-perplexity [role='navigation'] *,
+.hamdast-perplexity [role='menu'] *,
+.hamdast-perplexity header *,
+.hamdast-perplexity [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-perplexity .w-full.font-sans.caret-superDuper[dir="rtl"],
+.hamdast-perplexity textarea[dir="rtl"],
+.hamdast-perplexity [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* END Perplexity */
+
+/* Gemini */
+.gds-label-m-alt {
+  margin-bottom: 0px !important;
+}
+
+/* Gemini */
+
+/* Direction is set per-block via data-hamdast-dir / [dir] without clobbering child icons or code */
+.hamdast-gemini [data-hamdast-dir="rtl"],
+.hamdast-gemini [dir="rtl"][data-hamdast-processed] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-gemini [data-hamdast-dir="ltr"],
+.hamdast-gemini [dir="ltr"][data-hamdast-processed] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Gemini menus/sidebars/overlays keep their 100% native layout & direction */
+
+/* Apply Estedad font ONLY to text elements, never touching icons, mat-icon, gds-icon, or SVG children */
+.hamdast-gemini [data-hamdast-dir],
+.hamdast-gemini .message-content p,
+.hamdast-gemini .message-content h1,
+.hamdast-gemini .message-content h2,
+.hamdast-gemini .message-content h3,
+.hamdast-gemini .message-content h4,
+.hamdast-gemini .message-content h5,
+.hamdast-gemini .message-content h6,
+.hamdast-gemini .message-content li,
+.hamdast-gemini .message-content blockquote,
+.hamdast-gemini .markdown p,
+.hamdast-gemini .markdown h1,
+.hamdast-gemini .markdown h2,
+.hamdast-gemini .markdown h3,
+.hamdast-gemini .markdown h4,
+.hamdast-gemini .markdown h5,
+.hamdast-gemini .markdown h6,
+.hamdast-gemini .markdown li,
+.hamdast-gemini .markdown blockquote,
+.hamdast-gemini .ql-editor,
+.hamdast-gemini .ql-editor p,
+.hamdast-gemini textarea {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-gemini table[data-hamdast-dir="rtl"] {
+  direction: rtl !important;
+}
+
+.hamdast-gemini table[data-hamdast-dir="ltr"] {
+  direction: ltr !important;
+}
+
+.hamdast-gemini table,
+.hamdast-gemini tr,
+.hamdast-gemini th,
+.hamdast-gemini td {
+  text-align: center !important;
+}
+
+.hamdast-gemini .conversation-title {
+  font-family: var(--hamdast-font-family) !important;
+  text-align: right !important;
+  direction: rtl !important;
+}
+
+.hamdast-gemini code,
+.hamdast-gemini kbd,
+.hamdast-gemini samp,
+.hamdast-gemini pre,
+.hamdast-gemini .inline-code {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-gemini .ql-editor.textarea[dir="rtl"],
+.hamdast-gemini textarea[dir="rtl"],
+.hamdast-gemini [contenteditable="true"][dir="rtl"],
+.hamdast-gemini [contenteditable][dir="rtl"],
+.hamdast-gemini [role="textbox"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Message containers - apply direction when set by JavaScript */
+.hamdast-gemini .message-content[dir="rtl"],
+.hamdast-gemini [data-message-content][dir="rtl"],
+.hamdast-gemini article[dir="rtl"],
+.hamdast-gemini [role="article"][dir="rtl"],
+.hamdast-gemini [data-message][dir="rtl"],
+.hamdast-gemini [data-qa*="message"][dir="rtl"],
+.hamdast-gemini .message[dir="rtl"],
+.hamdast-gemini [class*="message"][dir="rtl"],
+.hamdast-gemini [class*="Message"][dir="rtl"],
+.hamdast-gemini [data-role="assistant"][dir="rtl"],
+.hamdast-gemini [data-role="user"][dir="rtl"],
+.hamdast-gemini div[data-message][dir="rtl"],
+.hamdast-gemini main div[role="article"][dir="rtl"],
+.hamdast-gemini [class*="response"][dir="rtl"],
+.hamdast-gemini [class*="Response"][dir="rtl"],
+.hamdast-gemini p[dir="rtl"],
+.hamdast-gemini div[dir="rtl"],
+.hamdast-gemini span[dir="rtl"],
+.hamdast-gemini li[dir="rtl"],
+.hamdast-gemini h1[dir="rtl"],
+.hamdast-gemini h2[dir="rtl"],
+.hamdast-gemini h3[dir="rtl"],
+.hamdast-gemini h4[dir="rtl"],
+.hamdast-gemini h5[dir="rtl"],
+.hamdast-gemini h6[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Ensure LTR for code blocks even if parent is RTL */
+.hamdast-gemini code[dir="ltr"],
+.hamdast-gemini pre[dir="ltr"],
+.hamdast-gemini kbd[dir="ltr"],
+.hamdast-gemini samp[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Keep inline code, kbd, samp, pre, and URLs isolated LTR inside RTL paragraphs */
+[data-hamdast-dir="rtl"] code,
+[data-hamdast-dir="rtl"] kbd,
+[data-hamdast-dir="rtl"] samp,
+[data-hamdast-dir="rtl"] pre,
+[data-hamdast-dir="rtl"] a[href^="http"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Clean RTL blockquote border */
+blockquote[data-hamdast-dir="rtl"] {
+  border-left: none !important;
+  border-right: 3px solid rgba(148, 163, 184, 0.45) !important;
+  padding-left: 0 !important;
+  padding-right: 1em !important;
+}
+
+/* End Gemini */
+
+/* duckduckgo Ai */
+.hamdast-duckduckgo #web_content_wrapper * {
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-duckduckgo #web_content_wrapper h1,
+.hamdast-duckduckgo #web_content_wrapper h2,
+.hamdast-duckduckgo #web_content_wrapper h3,
+.hamdast-duckduckgo #web_content_wrapper h4,
+.hamdast-duckduckgo #web_content_wrapper h5,
+.hamdast-duckduckgo #web_content_wrapper h6,
+.hamdast-duckduckgo #web_content_wrapper p,
+.hamdast-duckduckgo #web_content_wrapper table,
+.hamdast-duckduckgo #web_content_wrapper th,
+.hamdast-duckduckgo #web_content_wrapper tr,
+.hamdast-duckduckgo #web_content_wrapper span,
+.hamdast-duckduckgo #web_content_wrapper td {
+  direction: rtl;
+  text-align: center;
+}
+
+.hamdast-duckduckgo #web_content_wrapper form {
+  direction: rtl;
+  gap: 0px;
+}
+
+.hamdast-duckduckgo #web_content_wrapper form>div {
+  gap: 10px;
+}
+
+.hamdast-duckduckgo #web_content_wrapper form textarea {
+  text-align: right;
+}
+
+.hamdast-duckduckgo #web_content_wrapper form p {
+  text-align: center !important;
+}
+
+/* End duckduckgo Ai */
+
+/* AI Studio */
+.hamdast-aistudio p,
+.hamdast-aistudio h1,
+.hamdast-aistudio h2,
+.hamdast-aistudio h3,
+.hamdast-aistudio h4,
+.hamdast-aistudio h5,
+.hamdast-aistudio h6,
+.hamdast-aistudio div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-aistudio li,
+.hamdast-aistudio a,
+.hamdast-aistudio ul,
+.hamdast-aistudio ol,
+.hamdast-aistudio table,
+.hamdast-aistudio th,
+.hamdast-aistudio td,
+.hamdast-aistudio tr,
+.hamdast-aistudio label,
+.hamdast-aistudio input,
+.hamdast-aistudio textarea,
+.hamdast-aistudio button {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-aistudio span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]) {
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-aistudio ms-code-block,
+.hamdast-aistudio code,
+.hamdast-aistudio kbd,
+.hamdast-aistudio samp,
+.hamdast-aistudio pre,
+.hamdast-aistudio .inline-code {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr;
+}
+
+.hamdast-aistudio table {
+  text-align: center !important;
+}
+
+.hamdast-aistudio .ms-text-chunk {
+  direction: rtl;
+}
+
+.hamdast-aistudio .chat-view-container.ng-star-inserted {
+  direction: rtl;
+}
+
+.hamdast-aistudio textarea.textarea.gmat-body-medium {
+  text-align: right;
+  direction: rtl;
+}
+
+.hamdast-aistudio .chat-turn-container {
+  direction: rtl !important;
+}
+
+.hamdast-aistudio .user-prompt-container {
+  align-self: start !important;
+}
+
+/* Protect menus and navigation from direction changes - AI Studio */
+.hamdast-aistudio nav,
+.hamdast-aistudio aside,
+.hamdast-aistudio [role='navigation'],
+.hamdast-aistudio [role='menu'],
+.hamdast-aistudio header,
+.hamdast-aistudio [role='banner'],
+.hamdast-aistudio nav *,
+.hamdast-aistudio aside *,
+.hamdast-aistudio [role='navigation'] *,
+.hamdast-aistudio [role='menu'] *,
+.hamdast-aistudio header *,
+.hamdast-aistudio [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+/* End AI Studio */
+
+/* Poe */
+.hamdast-poe p,
+.hamdast-poe h1,
+.hamdast-poe h2,
+.hamdast-poe h3,
+.hamdast-poe h4,
+.hamdast-poe h5,
+.hamdast-poe h6,
+.hamdast-poe span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-poe div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-poe li,
+.hamdast-poe a,
+.hamdast-poe ul,
+.hamdast-poe ol,
+.hamdast-poe table,
+.hamdast-poe th,
+.hamdast-poe td,
+.hamdast-poe tr,
+.hamdast-poe label,
+.hamdast-poe input,
+.hamdast-poe textarea,
+.hamdast-poe button {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-poe [class*="ChatMessage_messageWrapper"] table * {
+  text-align: center;
+}
+
+.hamdast-poe [class*="ChatMessage_messageWrapper"],
+.hamdast-poe [class*="Message_row"] {
+  flex-direction: row-reverse;
+}
+
+.hamdast-poe [class*="ChatMessage_chatMessage"],
+.hamdast-poe [class*="GrowingTextArea_growWrap"] {
+  direction: rtl;
+  font-family: var(--hamdast-font-family) !important;
+}
+
+[class*="MarkdownCodeBlock"] {
+  direction: ltr !important;
+}
+
+.hamdast-poe code,
+.hamdast-poe kbd,
+.hamdast-poe samp,
+.hamdast-poe pre {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  text-align: left;
+}
+
+/* Protect menus and navigation from direction changes - Poe */
+.hamdast-poe nav,
+.hamdast-poe aside,
+.hamdast-poe [role='navigation'],
+.hamdast-poe [role='menu'],
+.hamdast-poe header,
+.hamdast-poe [role='banner'],
+.hamdast-poe nav *,
+.hamdast-poe aside *,
+.hamdast-poe [role='navigation'] *,
+.hamdast-poe [role='menu'] *,
+.hamdast-poe header *,
+.hamdast-poe [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+/* End Poe */
+
+/* Start Claude */
+
+.hamdast-claude .font-claude-message {
+  direction: rtl;
+  font-family: var(--hamdast-font-family);
+}
+
+.hamdast-claude code,
+.hamdast-claude kbd,
+.hamdast-claude samp,
+.hamdast-claude pre {
+  direction: ltr !important;
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+}
+
+.hamdast-claude .ProseMirror.break-words {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-claude .mb-1.mt-1 {
+  direction: rtl;
+}
+
+.hamdast-claude table * {
+  text-align: center;
+}
+
+.hamdast-claude p,
+.hamdast-claude h1,
+.hamdast-claude h2,
+.hamdast-claude h3,
+.hamdast-claude h4,
+.hamdast-claude h5,
+.hamdast-claude h6,
+.hamdast-claude span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]):not([data-cds="Icon"]):not([style*="anthropicons" i]),
+.hamdast-claude div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]):not([data-cds="Icon"]):not([style*="anthropicons" i]),
+.hamdast-claude li,
+.hamdast-claude a,
+.hamdast-claude ul,
+.hamdast-claude ol,
+.hamdast-claude table,
+.hamdast-claude th,
+.hamdast-claude td,
+.hamdast-claude tr,
+.hamdast-claude label,
+.hamdast-claude input,
+.hamdast-claude textarea,
+.hamdast-claude button {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+/* Protect Claude's custom icon font and direction */
+.hamdast-claude [data-cds="Icon"],
+.hamdast-claude [style*="anthropicons" i],
+.hamdast-claude [style*="Anthropicons" i] {
+  font-family: var(--font-anthropicons, Anthropicons-Variable) !important;
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: normal !important;
+  overflow: visible !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-claude [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-claude [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Protect menus and navigation from direction changes - Claude */
+.hamdast-claude nav,
+.hamdast-claude aside,
+.hamdast-claude [role='navigation'],
+.hamdast-claude [role='menu'],
+.hamdast-claude header,
+.hamdast-claude [role='banner'],
+.hamdast-claude nav *,
+.hamdast-claude aside *,
+.hamdast-claude [role='navigation'] *,
+.hamdast-claude [role='menu'] *,
+.hamdast-claude header *,
+.hamdast-claude [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-claude .ProseMirror.break-words[dir="rtl"],
+.hamdast-claude textarea[dir="rtl"],
+.hamdast-claude [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* End Claude */
+
+/* Generic RTL + font for Grok, Z.ai */
+.hamdast-grok p,
+.hamdast-grok h1,
+.hamdast-grok h2,
+.hamdast-grok h3,
+.hamdast-grok h4,
+.hamdast-grok h5,
+.hamdast-grok h6,
+.hamdast-grok li,
+.hamdast-grok a,
+.hamdast-grok ul,
+.hamdast-grok ol,
+.hamdast-grok span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-grok div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-grok article,
+.hamdast-grok section,
+.hamdast-grok label,
+.hamdast-grok button,
+.hamdast-zai p,
+.hamdast-zai h1,
+.hamdast-zai h2,
+.hamdast-zai h3,
+.hamdast-zai h4,
+.hamdast-zai h5,
+.hamdast-zai h6,
+.hamdast-zai li,
+.hamdast-zai a,
+.hamdast-zai ul,
+.hamdast-zai ol,
+.hamdast-zai span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-zai div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-zai article,
+.hamdast-zai section,
+.hamdast-zai label,
+.hamdast-zai button {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-grok [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-grok [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *),
+.hamdast-zai [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-zai [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Protect menus and navigation from direction changes - Grok, Z.ai */
+.hamdast-grok nav,
+.hamdast-grok aside,
+.hamdast-grok [role='navigation'],
+.hamdast-grok [role='menu'],
+.hamdast-grok header,
+.hamdast-grok [role='banner'],
+.hamdast-grok nav *,
+.hamdast-grok aside *,
+.hamdast-grok [role='navigation'] *,
+.hamdast-grok [role='menu'] *,
+.hamdast-grok header *,
+.hamdast-grok [role='banner'] *,
+.hamdast-zai nav,
+.hamdast-zai aside,
+.hamdast-zai [role='navigation'],
+.hamdast-zai [role='menu'],
+.hamdast-zai header,
+.hamdast-zai [role='banner'],
+.hamdast-zai nav *,
+.hamdast-zai aside *,
+.hamdast-zai [role='navigation'] *,
+.hamdast-zai [role='menu'] *,
+.hamdast-zai header *,
+.hamdast-zai [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-grok textarea[dir="rtl"],
+.hamdast-grok [contenteditable="true"][dir="rtl"],
+.hamdast-zai textarea[dir="rtl"],
+.hamdast-zai [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Z.ai: Preserve RTL in sent message bubbles (fix text displacement after send) */
+.hamdast-zai article[dir="rtl"],
+.hamdast-zai [role="article"][dir="rtl"],
+.hamdast-zai [class*="message"][dir="rtl"],
+.hamdast-zai [class*="Message"][dir="rtl"],
+.hamdast-zai [class*="bubble"][dir="rtl"],
+.hamdast-zai [data-message][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.hamdast-grok table th,
+.hamdast-grok table td,
+.hamdast-zai table th,
+.hamdast-zai table td {
+  text-align: center;
+}
+
+/* Z.ai: Keep layout LTR, ensure main content fills space */
+.hamdast-zai body>div,
+.hamdast-zai body>div>div {
+  direction: ltr !important;
+}
+
+/* Main chat area: expand to fill space */
+.hamdast-zai main,
+.hamdast-zai [role="main"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+/* NotebookLM */
+/* NotebookLM */
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-notebooklm [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-notebooklm [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Protect menus and navigation from direction changes - NotebookLM */
+.hamdast-notebooklm nav,
+.hamdast-notebooklm aside,
+.hamdast-notebooklm [role='navigation'],
+.hamdast-notebooklm [role='menu'],
+.hamdast-notebooklm header,
+.hamdast-notebooklm [role='banner'],
+.hamdast-notebooklm nav *,
+.hamdast-notebooklm aside *,
+.hamdast-notebooklm [role='navigation'] *,
+.hamdast-notebooklm [role='menu'] *,
+.hamdast-notebooklm header *,
+.hamdast-notebooklm [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-notebooklm p,
+.hamdast-notebooklm h1,
+.hamdast-notebooklm h2,
+.hamdast-notebooklm h3,
+.hamdast-notebooklm h4,
+.hamdast-notebooklm h5,
+.hamdast-notebooklm h6,
+.hamdast-notebooklm li,
+.hamdast-notebooklm a,
+.hamdast-notebooklm ul,
+.hamdast-notebooklm ol,
+.hamdast-notebooklm span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-notebooklm div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-notebooklm article,
+.hamdast-notebooklm section {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-notebooklm table {
+  direction: rtl !important;
+}
+
+.hamdast-notebooklm table th,
+.hamdast-notebooklm table td {
+  text-align: center !important;
+}
+
+.hamdast-notebooklm code,
+.hamdast-notebooklm kbd,
+.hamdast-notebooklm samp,
+.hamdast-notebooklm pre {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr !important;
+}
+
+.hamdast-notebooklm textarea[dir="rtl"],
+.hamdast-notebooklm [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Qwen - default plugin font */
+/* Qwen - default plugin font */
+
+.hamdast-qwen input,
+.hamdast-qwen textarea,
+.hamdast-qwen [contenteditable="true"],
+.hamdast-qwen [placeholder] {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-qwen [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-qwen [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Protect menus and navigation from direction changes - Qwen */
+.hamdast-qwen nav,
+.hamdast-qwen aside,
+.hamdast-qwen [role='navigation'],
+.hamdast-qwen [role='menu'],
+.hamdast-qwen header,
+.hamdast-qwen [role='banner'],
+.hamdast-qwen nav *,
+.hamdast-qwen aside *,
+.hamdast-qwen [role='navigation'] *,
+.hamdast-qwen [role='menu'] *,
+.hamdast-qwen header *,
+.hamdast-qwen [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-qwen p,
+.hamdast-qwen h1,
+.hamdast-qwen h2,
+.hamdast-qwen h3,
+.hamdast-qwen h4,
+.hamdast-qwen h5,
+.hamdast-qwen h6,
+.hamdast-qwen li,
+.hamdast-qwen a,
+.hamdast-qwen ul,
+.hamdast-qwen ol,
+.hamdast-qwen span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-qwen div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-qwen article,
+.hamdast-qwen section,
+.hamdast-qwen label,
+.hamdast-qwen button {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-qwen table {
+  direction: rtl !important;
+}
+
+.hamdast-qwen table th,
+.hamdast-qwen table td {
+  text-align: center !important;
+}
+
+.hamdast-qwen code,
+.hamdast-qwen kbd,
+.hamdast-qwen samp,
+.hamdast-qwen pre {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr !important;
+}
+
+.hamdast-qwen textarea[dir="rtl"],
+.hamdast-qwen [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Manus */
+.hamdast-manus {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-manus [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-manus [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.hamdast-manus nav,
+.hamdast-manus aside,
+.hamdast-manus [role='navigation'],
+.hamdast-manus [role='menu'],
+.hamdast-manus header,
+.hamdast-manus [role='banner'],
+.hamdast-manus nav *,
+.hamdast-manus aside *,
+.hamdast-manus [role='navigation'] *,
+.hamdast-manus [role='menu'] *,
+.hamdast-manus header *,
+.hamdast-manus [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-manus textarea[dir="rtl"],
+.hamdast-manus [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.hamdast-manus article[dir="rtl"],
+.hamdast-manus [role="article"][dir="rtl"],
+.hamdast-manus [class*="message"][dir="rtl"],
+.hamdast-manus [class*="Message"][dir="rtl"],
+.hamdast-manus [data-message][dir="rtl"],
+.hamdast-manus .previewer-markdown[dir="rtl"],
+.hamdast-manus [data-slate-node='text'][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.hamdast-manus p,
+.hamdast-manus h1,
+.hamdast-manus h2,
+.hamdast-manus h3,
+.hamdast-manus h4,
+.hamdast-manus h5,
+.hamdast-manus h6,
+.hamdast-manus li,
+.hamdast-manus a,
+.hamdast-manus ul,
+.hamdast-manus ol,
+.hamdast-manus span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-manus div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-manus article,
+.hamdast-manus section,
+.hamdast-manus .previewer-markdown,
+.hamdast-manus [data-slate-node='text'] {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-manus code,
+.hamdast-manus kbd,
+.hamdast-manus samp,
+.hamdast-manus pre {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr !important;
+}
+
+/* End Manus */
+
+/* DeepSeek */
+.hamdast-deepseek {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+/* Direction will be set dynamically by JavaScript based on content analysis */
+.hamdast-deepseek [dir="rtl"]:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']),
+.hamdast-deepseek [dir="rtl"] *:not(nav):not(aside):not([role='navigation']):not([role='menu']):not(header):not([role='banner']):not(nav *):not(aside *):not([role='navigation'] *):not([role='menu'] *):not(header *):not([role='banner'] *) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Protect menus and navigation from direction changes - DeepSeek */
+.hamdast-deepseek nav,
+.hamdast-deepseek aside,
+.hamdast-deepseek [role='navigation'],
+.hamdast-deepseek [role='menu'],
+.hamdast-deepseek header,
+.hamdast-deepseek [role='banner'],
+.hamdast-deepseek nav *,
+.hamdast-deepseek aside *,
+.hamdast-deepseek [role='navigation'] *,
+.hamdast-deepseek [role='menu'] *,
+.hamdast-deepseek header *,
+.hamdast-deepseek [role='banner'] * {
+  direction: unset !important;
+  text-align: unset !important;
+}
+
+.hamdast-deepseek textarea[dir="rtl"],
+.hamdast-deepseek [contenteditable="true"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* DeepSeek: Preserve RTL in sent message bubbles (fix text displacement after send) */
+.hamdast-deepseek article[dir="rtl"],
+.hamdast-deepseek [role="article"][dir="rtl"],
+.hamdast-deepseek [class*="message"][dir="rtl"],
+.hamdast-deepseek [class*="Message"][dir="rtl"],
+.hamdast-deepseek [class*="bubble"][dir="rtl"],
+.hamdast-deepseek [data-message][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.hamdast-deepseek p,
+.hamdast-deepseek h1,
+.hamdast-deepseek h2,
+.hamdast-deepseek h3,
+.hamdast-deepseek h4,
+.hamdast-deepseek h5,
+.hamdast-deepseek h6,
+.hamdast-deepseek li,
+.hamdast-deepseek a,
+.hamdast-deepseek ul,
+.hamdast-deepseek ol,
+.hamdast-deepseek span:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-deepseek div:not(i):not(svg):not(img):not([role="img"]):not([class*="icon" i]):not([class*="symbol" i]):not([class*="logo" i]),
+.hamdast-deepseek article,
+.hamdast-deepseek section {
+  font-family: var(--hamdast-font-family) !important;
+}
+
+.hamdast-deepseek code,
+.hamdast-deepseek kbd,
+.hamdast-deepseek samp,
+.hamdast-deepseek pre {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr !important;
+}
+
+/* DeepSeek: Move sidebar to left - full vertical menu */
+/* Force layout wrappers (sidebar+main) to LTR - DeepSeek uses divs not aside/nav */
+.hamdast-deepseek body>div,
+.hamdast-deepseek body>div>div,
+.hamdast-deepseek body>div>div>div,
+.hamdast-deepseek body>div>div>div>div {
+  direction: ltr !important;
+}
+
+/* Force sidebar (aside/nav) to appear first (left) via flex order */
+.hamdast-deepseek aside,
+.hamdast-deepseek nav[class*="sidebar" i],
+.hamdast-deepseek nav[class*="Sidebar" i],
+.hamdast-deepseek [class*="sidebar" i]:not(main):not([role="main"]),
+.hamdast-deepseek [class*="Sidebar" i]:not(main):not([role="main"]) {
+  order: -1 !important;
+}
+
+/* If sidebar uses position:fixed, switch from right to left */
+.hamdast-deepseek body>div>aside,
+.hamdast-deepseek body>div>nav,
+.hamdast-deepseek body>div>div>aside,
+.hamdast-deepseek body>div>div>nav,
+.hamdast-deepseek body>div>[class*="sidebar" i],
+.hamdast-deepseek body>div>div>[class*="sidebar" i] {
+  right: auto !important;
+  left: 0 !important;
+}
+
+/* Ensure parent uses flex so order works */
+.hamdast-deepseek body>div:has(aside),
+.hamdast-deepseek body>div:has(nav),
+.hamdast-deepseek body>div>div:has(aside),
+.hamdast-deepseek body>div>div:has(nav) {
+  display: flex !important;
+  flex-direction: row !important;
+  direction: ltr !important;
+}
+
+/* End DeepSeek */
+.hamdast-rtl {
+  line-height: var(--hamdast-line-height, 1.68) !important;
+}
+
+.hamdast-rtl.hamdast-li::before,
+.hamdast-rtl.hamdast-li::after {
+  left: auto !important;
+  right: -18px !important;
+}
+
+/* Gemini Chat Column Width & List Alignment — matches the input box & action bar width */
+.hamdast-gemini .conversation-container {
+  max-width: 740px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+
+.hamdast-gemini ul[data-hamdast-dir="rtl"],
+.hamdast-gemini ol[data-hamdast-dir="rtl"] {
+  direction: rtl !important;
+  padding-left: 0 !important;
+  padding-right: 1.75em !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  list-style-position: outside !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+.hamdast-gemini li[data-hamdast-dir="rtl"],
+.hamdast-gemini li.hamdast-rtl {
+  direction: rtl !important;
+  text-align: right !important;
+  padding-left: 0 !important;
+  padding-right: 0.25em !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  list-style-position: outside !important;
+  line-height: var(--hamdast-line-height, 1.68) !important;
+}
+
+.hamdast-gemini ul[data-hamdast-dir="ltr"],
+.hamdast-gemini ol[data-hamdast-dir="ltr"] {
+  direction: ltr !important;
+  padding-right: 0 !important;
+  padding-left: 1.85em !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  list-style-position: outside !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+.hamdast-gemini li[data-hamdast-dir="ltr"],
+.hamdast-gemini li.hamdast-ltr {
+  direction: ltr !important;
+  text-align: left !important;
+  padding-right: 0 !important;
+  padding-left: 0.25em !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  list-style-position: outside !important;
+  line-height: var(--hamdast-line-height, 1.68) !important;
+}
+
+/* حماية الأيقونات — تثبيت الاتجاه بدون تغيير font-family أو display (لأن Gemini بيستخدم خطوط متعددة للأيقونات زي luminous symbols و Google Symbols) */
+.hamdast-gemini .material-symbols-outlined,
+.hamdast-gemini .material-icons,
+.hamdast-gemini mat-icon,
+.hamdast-gemini gmat-icon,
+.hamdast-gemini gds-icon,
+.hamdast-gemini .google-symbols,
+.hamdast-gemini [class*="material-symbols-"],
+.hamdast-gemini [class*="lumi-symbols"],
+.hamdast-gemini [class*="luminous-symbols"] {
+    direction: ltr !important;
+    unicode-bidi: normal !important;
+}/* Hamdast perf: attribute-driven styling (reduces inline style writes) */
+[data-hamdast-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+[data-hamdast-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+/* Meta Muse AI (.hamdast-muse) */
+.hamdast-muse [data-hamdast-dir="rtl"],
+.hamdast-muse [dir="rtl"][data-hamdast-processed],
+.hamdast-muse [data-hamdast-dir="rtl"] p,
+.hamdast-muse [data-hamdast-dir="rtl"] li {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-muse [data-hamdast-dir="ltr"],
+.hamdast-muse [dir="ltr"][data-hamdast-processed],
+.hamdast-muse [data-hamdast-dir="ltr"] p,
+.hamdast-muse [data-hamdast-dir="ltr"] li {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-muse [data-hamdast-dir],
+.hamdast-muse .markdown p,
+.hamdast-muse .markdown li,
+.hamdast-muse .markdown h1,
+.hamdast-muse .markdown h2,
+.hamdast-muse .markdown h3,
+.hamdast-muse .markdown h4,
+.hamdast-muse textarea,
+.hamdast-muse [contenteditable="true"] {
+  font-family: var(--hamdast-font-family) !important;
+  line-height: 1.65 !important;
+}
+
+.hamdast-muse pre,
+.hamdast-muse code,
+.hamdast-muse kbd,
+.hamdast-muse samp {
+  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas,
+    Liberation Mono, monospace, var(--hamdast-font-family) !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+.hamdast-muse nav,
+.hamdast-muse aside,
+.hamdast-muse [role='navigation'],
+.hamdast-muse [role='menu'],
+.hamdast-muse header,
+.hamdast-muse [role='banner'] {
+  direction: ltr;
+}
+
+/* font-family applied via JS (applyFontOnly) to avoid overriding site/Gemini UI fonts */

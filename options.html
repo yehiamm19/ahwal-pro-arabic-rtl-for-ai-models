@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إعدادات احول الاحترافية</title>
+  <link href="assets/css/popup.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0B0F19;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --bg-card-hover: rgba(30, 41, 59, 0.9);
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      background: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.12), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.12), transparent 25%);
+      color: var(--text-main);
+      font-family: 'Estedad', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    
+    .options-page {
+      width: 100%;
+      max-width: 900px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-soft);
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .header-area {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-area img {
+      width: 56px;
+      height: 56px;
+      filter: drop-shadow(0 0 12px rgba(14,165,233,0.4));
+    }
+
+    .header-text h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-text p {
+      margin: 6px 0 0 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    
+    .options-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+      background: rgba(15, 23, 42, 0.5);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .options-tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .options-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .options-tab-btn.is-active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+    
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    
+    .options-section {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .options-section:hover {
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    
+    .options-section h2 {
+      color: var(--text-main);
+      font-size: 18px;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .form-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .form-info {
+      flex: 1;
+      padding-left: 16px;
+    }
+    
+    .form-label {
+      display: block;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .form-hint {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    
+    /* Sleek Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+    
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(255,255,255,0.1);
+      border: 1px solid var(--border-color);
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 2px;
+      background-color: var(--text-muted);
+      transition: .4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(18px);
+      background-color: white;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+    }
+    
+    /* Range Slider */
+    input[type="range"] {
+      width: 120px;
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    
+    input[type="range"]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
+    }
+    
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: -6px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+      transition: transform 0.2s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    
+    .range-value {
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 40px;
+      text-align: center;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.2s;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(14, 165, 233, 0.4);
+    }
+    
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .options-footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pro-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+    .hidden { display: none !important; }
+
+    /* تخصيص المنصات — per-site rows */
+    .per-site-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: rgba(15, 23, 42, 0.45);
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .per-site-row:hover {
+      border-color: rgba(14, 165, 233, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .per-site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .per-site-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .per-site-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .per-site-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .per-site-field label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .per-site-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .per-site-icon--initial {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    .per-site-row select {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .per-site-row select:hover,
+    .per-site-row select:focus {
+      border-color: var(--primary);
+    }
+
+    /* الأدوات المفضلة — popup pinned items */
+    .popup-pinned-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .popup-pinned-item:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .popup-pinned-item--active {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: rgba(14, 165, 233, 0.3);
+      color: var(--primary);
+    }
+    .popup-pinned-item input[type="checkbox"] {
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="options-page">
+    <div class="header-area">
+      <img src="assets/image/hamdast/logo_!.png" alt="احول">
+      <div class="header-text">
+        <h1>إعدادات احول الاحترافية</h1>
+        <p>التحكم الشامل بذكاء واتجاه النصوص في منصات الذكاء الاصطناعي</p>
+      </div>
+    </div>
+
+    <div class="options-tabs">
+      <button type="button" class="options-tab-btn is-active" id="tab-general">الإعدادات العامة والمتقدمة</button>
+      <button type="button" class="options-tab-btn" id="tab-sites">تخصيص المنصات</button>
+    </div>
+
+    <div id="panel-general">
+      <div class="options-grid">
+        <!-- 1. Typography & Display -->
+        <section class="options-section">
+          <h2>🖋️ العرض والخطوط</h2>
+          
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">نوع الخط المفضل (Custom Font)</span>
+              <span class="form-hint">اختيار خط احترافي لتطبيقه على النصوص العربية.</span>
+            </div>
+            <select id="customFont" class="custom-select" style="background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 12px; border-radius: 8px; font-family: inherit; font-weight: 600; outline: none; cursor: pointer;">
+              <option value="default">الخط الافتراضي (Estedad)</option>
+              <option value="Tajawal">Tajawal (تجوّل)</option>
+              <option value="Cairo">Cairo (القاهرة)</option>
+              <option value="Almarai">Almarai (المراعي)</option>
+              <option value="system-ui">نظام التشغيل (System)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">حجم الخط الإضافي</span>
+              <span class="form-hint">تكبير الخط لراحة العين (٪)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <input type="range" id="fontScale" min="85" max="150" value="100" step="5">
+              <span class="range-value" id="fontScaleValue">100%</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">ضبط سطور النص (Justify)</span>
+              <span class="form-hint">محاذاة الأطراف لتبدو كالكتاب المطبوع.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="textJustify">
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">تعريب الأرقام (١٢٣) <span class="pro-badge" style="margin-right:4px;">PRO</span></span>
+              <span class="form-hint">تحويل الأرقام الإنجليزية داخل النص العربي لأرقام عربية.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="arabicNumerals">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">الوضع الخفيف (Lite Mode)</span>
+              <span class="form-hint">تصحيح الاتجاه فقط بدون تغيير التنسيقات والخطوط.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="liteMode">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 2. Advanced AI Intelligence -->
+        <section class="options-section" style="border-color: rgba(14, 165, 233, 0.3); background: rgba(14, 165, 233, 0.03);">
+          <h2>🧠 الذكاء الاصطناعي والأداء <span class="pro-badge">PRO</span></h2>
+          
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">ذاكرة التنسيق المؤقتة (Smart Cache)</span>
+              <span class="form-hint">يسترجع تنسيق الشات فوراً عند تحديث الصفحة بسرعة 0.0ms.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="enableCache" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">تباعد الأسطر الذكي (Smart Spacing)</span>
+              <span class="form-hint">تحسين المسافة بين الجمل العربية لقراءة مريحة جداً.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="smartSpacing" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-info">
+              <span class="form-label">معالجة الأرقام والرموز (Math Protect)</span>
+              <span class="form-hint">حماية الأكواد والمعادلات الرياضية من انقلاب الاتجاه.</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="mathProtect" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Actions -->
+        <section class="options-section">
+          <h2>🛠️ إدارة الأداة</h2>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+            <button type="button" id="applyToAll" class="btn">🚀 تطبيق التغييرات على كافة المواقع</button>
+            <button type="button" id="resetSettings" class="btn btn-secondary">↻ إعادة ضبط المصنع</button>
+          </div>
+        </section>
+
+        <!-- 4. Pinned Tools -->
+        <section class="options-section">
+          <h2>📌 الأدوات المفضلة بالنافذة</h2>
+          <p class="form-hint" style="margin-bottom: 16px;">اختر المنصات التي تريد ظهورها في الواجهة الرئيسية للإضافة لسهولة الوصول السريع.</p>
+          <div id="popupPinnedList" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <!-- Rendered by options.js -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Hidden tab for per-site -->
+    <div id="panel-sites" class="hidden">
+      <section class="options-section">
+        <h2>🌐 تخصيص كل منصة على حدة</h2>
+        <p class="form-hint" style="margin-bottom: 20px;">قم بتعطيل أو تفعيل الإضافة بشكل مخصص لكل موقع من المواقع المدعومة أدناه.</p>
+        <div id="perSiteList" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <!-- Rendered by options.js -->
+        </div>
+      </section>
+    </div>
+
+    <div class="options-footer">
+      <strong>احول v1.2.4</strong> — الإضافة الأذكى والأسرع للتحكم باتجاه ونصوص منصات الـ AI<br>
+      <span style="opacity: 0.7; margin-top: 6px; display: inline-block;">تصميم وتطوير: يحيى (yehia4work@gmail.com)</span>
+    </div>
+  </div>
+
+  <script src="assets/js/options.js"></script>
+</body>
+</html>

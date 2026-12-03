@@ -1,0 +1,1150 @@
+/**
+ * Ant Design – Default Style theme for Hamdast
+ * Based on https://ant.design/ (Default Style: clean, professional)
+ * Design tokens aligned with Ant Design 5 default algorithm
+ * UI font: Estedad (استداد)
+ */
+
+/* فونت استداد برای یوآی افزونه (برای پنل و تنظیمات) */
+@font-face {
+  font-family: "Estedad";
+  src: url("../font/estedad-regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Estedad";
+  src: url("../font/estedad-bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Ant Design 5 Default Style – Design Tokens ---------- */
+:root,
+.hamdast-ant-theme {
+  /* Primary: آبی پیش‌فرض آنت دیزاین ۵ */
+  --ant-primary: #1677ff;
+  --ant-primary-hover: #4096ff;
+  --ant-primary-active: #0958d9;
+  --ant-primary-bg: #e6f4ff;
+  /* Text */
+  --ant-color-text: rgba(0, 0, 0, 0.88);
+  --ant-color-text-secondary: rgba(0, 0, 0, 0.65);
+  /* Border: نازک و روشن (Default Style) */
+  --ant-color-border: #d9d9d9;
+  --ant-color-border-secondary: #f0f0f0;
+  --ant-border-width: 1px;
+  /* Backgrounds */
+  --ant-color-bg-container: #ffffff;
+  --ant-color-bg-layout: #fafafa;
+  --ant-color-bg-elevated: #ffffff;
+  /* Border radius: سیستم چهارلایه آنت (۲، ۴، ۶، ۸) */
+  --ant-border-radius: 6px;
+  --ant-border-radius-lg: 8px;
+  --ant-border-radius-xl: 8px;
+  /* Typography */
+  --ant-font-size: 14px;
+  --ant-line-height: 1.5714285714285714;
+  --ant-font-family: "Estedad", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Shadow: سبک و مینیمال */
+  --ant-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+  --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  --ant-control-height: 32px;
+  --ant-margin-xs: 8px;
+  --ant-margin-sm: 12px;
+  --ant-margin-md: 16px;
+  --ant-margin-lg: 24px;
+}
+
+/* اعمال فونت استداد روی همهٔ متن‌های پاپ‌آپ و تنظیمات (مودال، دکمه، فرم، توضیحات) */
+.hamdast-ant-theme,
+body.hamdast-ant-theme {
+  font-family: var(--ant-font-family) !important;
+}
+.hamdast-ant-theme .support-modal__text,
+.hamdast-ant-theme .support-modal__btn,
+.hamdast-ant-theme .support-modal__close,
+.hamdast-ant-theme .action-btn,
+.hamdast-ant-theme .form-hint,
+.hamdast-ant-theme .form-label,
+.hamdast-ant-theme .options-section p,
+.hamdast-ant-theme .options-section a,
+.hamdast-ant-theme .changelog-box,
+.hamdast-ant-theme .options-footer,
+.hamdast-ant-theme .header-subtitle,
+.hamdast-ant-theme .profile-name,
+.hamdast-ant-theme .profile-title,
+.hamdast-ant-theme .quick-settings,
+.hamdast-ant-theme label,
+.hamdast-ant-theme .btn,
+.hamdast-ant-theme .exchange-link {
+  font-family: var(--ant-font-family) !important;
+}
+
+/* ---------- Popup: Layout (Ant Layout style) ---------- */
+.hamdast-ant-theme .popup-container,
+body.hamdast-ant-theme .popup-container {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--ant-margin-lg);
+  background: var(--ant-color-bg-layout) !important;
+  font-family: var(--ant-font-family) !important;
+  font-size: var(--ant-font-size) !important;
+  line-height: var(--ant-line-height) !important;
+  color: var(--ant-color-text) !important;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.hamdast-ant-theme .popup-header,
+body.hamdast-ant-theme .popup-header {
+  margin-bottom: var(--ant-margin-lg);
+  padding: var(--ant-margin-md) 0;
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+  background: var(--ant-color-bg-container);
+  margin-left: calc(-1 * var(--ant-margin-lg));
+  margin-right: calc(-1 * var(--ant-margin-lg));
+  padding-left: var(--ant-margin-lg);
+  padding-right: var(--ant-margin-lg);
+  border-radius: 0 0 var(--ant-border-radius-lg) var(--ant-border-radius-lg);
+}
+
+.hamdast-ant-theme .header-title,
+body.hamdast-ant-theme .header-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: var(--ant-color-text) !important;
+  margin: 0 !important;
+}
+
+.hamdast-ant-theme .header-subtitle,
+body.hamdast-ant-theme .header-subtitle {
+  font-size: var(--ant-font-size) !important;
+  color: var(--ant-color-text-secondary) !important;
+  margin: 2px 0 0 0 !important;
+}
+
+/* ---------- Cards (Ant Card) ---------- */
+.hamdast-ant-theme .tools-grid,
+body.hamdast-ant-theme .tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--ant-margin-sm);
+  margin-bottom: var(--ant-margin-lg);
+}
+
+.hamdast-ant-theme .tool-card,
+body.hamdast-ant-theme .tool-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ant-margin-sm) var(--ant-margin-md);
+  background: var(--ant-color-bg-container) !important;
+  border: var(--ant-border-width) solid var(--ant-color-border-secondary) !important;
+  border-radius: var(--ant-border-radius-xl) !important;
+  box-shadow: var(--ant-box-shadow) !important;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.hamdast-ant-theme .tool-card:hover,
+body.hamdast-ant-theme .tool-card:hover {
+  border-color: var(--ant-primary) !important;
+  box-shadow: var(--ant-box-shadow-secondary) !important;
+}
+
+.hamdast-ant-theme .tool-card .flex,
+body.hamdast-ant-theme .tool-card .flex {
+  min-width: 0;
+}
+
+.hamdast-ant-theme .tool-card a,
+body.hamdast-ant-theme .tool-card a {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--ant-color-text) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Buttons (Ant Button) ---------- */
+.hamdast-ant-theme .action-btn,
+body.hamdast-ant-theme .action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ant-control-height);
+  padding: 4px 15px;
+  font-size: var(--ant-font-size) !important;
+  font-weight: 400 !important;
+  line-height: var(--ant-line-height);
+  border-radius: var(--ant-border-radius) !important;
+  border: var(--ant-border-width) solid var(--ant-color-border) !important;
+  background: var(--ant-color-bg-container) !important;
+  color: var(--ant-color-text) !important;
+  text-align: center;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.hamdast-ant-theme .action-btn:hover,
+body.hamdast-ant-theme .action-btn:hover {
+  color: var(--ant-primary-hover) !important;
+  border-color: var(--ant-primary-hover) !important;
+  background: var(--ant-primary-bg) !important;
+}
+
+.hamdast-ant-theme .action-btn.ant-btn-primary,
+body.hamdast-ant-theme .action-btn.ant-btn-primary,
+.hamdast-ant-theme .support-modal__btn,
+body.hamdast-ant-theme .support-modal__btn {
+  background: var(--ant-primary) !important;
+  border-color: var(--ant-primary) !important;
+  color: #fff !important;
+}
+
+.hamdast-ant-theme .action-btn.ant-btn-primary:hover,
+body.hamdast-ant-theme .action-btn.ant-btn-primary:hover,
+.hamdast-ant-theme .support-modal__btn:hover,
+body.hamdast-ant-theme .support-modal__btn:hover {
+  background: var(--ant-primary-hover) !important;
+  border-color: var(--ant-primary-hover) !important;
+  color: #fff !important;
+}
+
+/* ---------- Space / Divider ---------- */
+.hamdast-ant-theme .quick-settings,
+body.hamdast-ant-theme .quick-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ant-margin-xs);
+  padding: var(--ant-margin-sm) 0 !important;
+  margin-bottom: var(--ant-margin-md);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.hamdast-ant-theme .actions-section,
+body.hamdast-ant-theme .actions-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ant-margin-xs);
+  margin-bottom: var(--ant-margin-lg);
+  padding-top: var(--ant-margin-lg);
+  border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+.hamdast-ant-theme .support-section,
+body.hamdast-ant-theme .support-section {
+  padding: var(--ant-margin-sm) 0 !important;
+  margin-bottom: var(--ant-margin-md);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+  font-size: var(--ant-font-size) !important;
+}
+
+.hamdast-ant-theme .support-section p,
+body.hamdast-ant-theme .support-section p {
+  margin: 0 0 var(--ant-margin-xs) 0 !important;
+  color: var(--ant-color-text-secondary) !important;
+}
+
+.hamdast-ant-theme .popup-exchanges,
+body.hamdast-ant-theme .popup-exchanges {
+  margin-bottom: var(--ant-margin-md);
+}
+
+.hamdast-ant-theme .popup-exchanges__label,
+body.hamdast-ant-theme .popup-exchanges__label {
+  font-size: var(--ant-font-size);
+  color: var(--ant-color-text-secondary) !important;
+  margin: 0 0 var(--ant-margin-xs) 0 !important;
+}
+
+.hamdast-ant-theme .popup-exchanges__links,
+body.hamdast-ant-theme .popup-exchanges__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ant-margin-xs);
+}
+
+.hamdast-ant-theme .popup-exchanges__links--stacked,
+body.hamdast-ant-theme .popup-exchanges__links--stacked {
+  flex-direction: column;
+  width: 100%;
+}
+
+.hamdast-ant-theme .popup-exchanges__links--stacked .action-btn,
+body.hamdast-ant-theme .popup-exchanges__links--stacked .action-btn {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hamdast-ant-theme .popup-exchanges__links .action-btn,
+body.hamdast-ant-theme .popup-exchanges__links .action-btn {
+  flex: 0 1 auto;
+}
+
+/* ---------- Form controls (Ant Select / Switch) ---------- */
+.hamdast-ant-theme .quick-settings select,
+body.hamdast-ant-theme .quick-settings select {
+  min-height: var(--ant-control-height);
+  padding: 0 11px;
+  font-size: var(--ant-font-size);
+  border: var(--ant-border-width) solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+}
+
+.hamdast-ant-theme .quick-settings label,
+body.hamdast-ant-theme .actions-section label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ant-font-size);
+  color: var(--ant-color-text);
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Ant Switch (toggle) – Illustration: rounder */
+.hamdast-ant-theme .tool-card .w-11.h-6,
+.hamdast-ant-theme .tool-card .w-11,
+body.hamdast-ant-theme .tool-card .w-11.h-6,
+body.hamdast-ant-theme .tool-card .w-11 {
+  width: 44px !important;
+  height: 22px !important;
+  background: var(--ant-color-border) !important;
+  border-radius: 22px !important;
+}
+
+.hamdast-ant-theme .tool-card .peer:checked ~ .w-11,
+.hamdast-ant-theme .tool-card .peer:checked ~ div.w-11,
+body.hamdast-ant-theme .tool-card .peer:checked ~ .w-11,
+body.hamdast-ant-theme .tool-card .peer:checked ~ div.w-11 {
+  background: var(--ant-primary) !important;
+}
+
+.hamdast-ant-theme .tool-card .w-11::after,
+.hamdast-ant-theme .tool-card div.w-11::after,
+body.hamdast-ant-theme .tool-card .w-11::after,
+body.hamdast-ant-theme .tool-card div.w-11::after {
+  width: 18px !important;
+  height: 18px !important;
+  top: 2px !important;
+  right: 2px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+.hamdast-ant-theme .tool-card .peer:checked ~ .w-11::after,
+.hamdast-ant-theme .tool-card .peer:checked ~ div.w-11::after,
+body.hamdast-ant-theme .tool-card .peer:checked ~ .w-11::after,
+body.hamdast-ant-theme .tool-card .peer:checked ~ div.w-11::after {
+  transform: translateX(-22px) !important;
+}
+
+.hamdast-ant-theme .tool-card .peer:focus ~ .w-11,
+body.hamdast-ant-theme .tool-card .peer:focus ~ .w-11 {
+  outline: 2px solid var(--ant-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------- Profile / Card footer ---------- */
+.hamdast-ant-theme .profile-section,
+body.hamdast-ant-theme .profile-section {
+  padding: var(--ant-margin-md) !important;
+  background: var(--ant-color-bg-container) !important;
+  border: var(--ant-border-width) solid var(--ant-color-border-secondary);
+  border-radius: var(--ant-border-radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ant-margin-md);
+}
+
+.hamdast-ant-theme .profile-name,
+body.hamdast-ant-theme .profile-name {
+  font-size: var(--ant-font-size) !important;
+  font-weight: 600 !important;
+  color: var(--ant-color-text) !important;
+  margin: 0 !important;
+}
+
+.hamdast-ant-theme .profile-title,
+body.hamdast-ant-theme .profile-title {
+  font-size: 12px !important;
+  color: var(--ant-color-text-secondary) !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.hamdast-ant-theme .social-link,
+body.hamdast-ant-theme .social-link {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: var(--ant-border-radius) !important;
+  color: var(--ant-color-text-secondary) !important;
+  background: transparent !important;
+}
+
+.hamdast-ant-theme .social-link:hover,
+body.hamdast-ant-theme .social-link:hover {
+  color: var(--ant-primary) !important;
+  background: var(--ant-primary-bg) !important;
+}
+
+/* ---------- Modal overlay ---------- */
+.hamdast-ant-theme .support-modal-overlay,
+body.hamdast-ant-theme .support-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45) !important;
+  border-radius: var(--ant-border-radius-lg);
+}
+
+/* ---------- Modal (Ant Modal) ---------- */
+.hamdast-ant-theme .support-modal,
+body.hamdast-ant-theme .support-modal {
+  padding: var(--ant-margin-lg) !important;
+  border: var(--ant-border-width) solid var(--ant-color-border) !important;
+  border-radius: var(--ant-border-radius-xl) !important;
+  max-width: 320px !important;
+  text-align: center !important;
+  background: var(--ant-color-bg-container) !important;
+  color: var(--ant-color-text) !important;
+  box-shadow: var(--ant-box-shadow-secondary) !important;
+}
+
+.hamdast-ant-theme .support-modal__text,
+body.hamdast-ant-theme .support-modal__text {
+  margin: 0 0 var(--ant-margin-md) 0 !important;
+  font-size: var(--ant-font-size) !important;
+  color: var(--ant-color-text) !important;
+}
+
+.hamdast-ant-theme .support-modal__buttons--stacked,
+body.hamdast-ant-theme .support-modal__buttons--stacked {
+  flex-direction: column;
+  width: 100%;
+}
+
+.hamdast-ant-theme .support-modal__buttons--stacked .support-modal__btn,
+body.hamdast-ant-theme .support-modal__buttons--stacked .support-modal__btn {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hamdast-ant-theme .support-modal__actions--stacked,
+body.hamdast-ant-theme .support-modal__actions--stacked {
+  flex-direction: column;
+  width: 100%;
+}
+
+.hamdast-ant-theme .support-modal__actions--stacked .support-modal__close,
+.hamdast-ant-theme .support-modal__actions--stacked .support-modal__dismiss,
+body.hamdast-ant-theme .support-modal__actions--stacked .support-modal__close,
+body.hamdast-ant-theme .support-modal__actions--stacked .support-modal__dismiss {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hamdast-ant-theme .support-modal__close,
+.hamdast-ant-theme .support-modal__dismiss,
+body.hamdast-ant-theme .support-modal__close,
+body.hamdast-ant-theme .support-modal__dismiss {
+  min-height: var(--ant-control-height);
+  padding: 4px 15px !important;
+  font-size: var(--ant-font-size) !important;
+  border: var(--ant-border-width) solid var(--ant-color-border) !important;
+  border-radius: var(--ant-border-radius) !important;
+  background: var(--ant-color-bg-container) !important;
+  color: var(--ant-color-text) !important;
+  cursor: pointer;
+}
+
+.hamdast-ant-theme .support-modal__close:hover,
+.hamdast-ant-theme .support-modal__dismiss:hover,
+body.hamdast-ant-theme .support-modal__close:hover,
+body.hamdast-ant-theme .support-modal__dismiss:hover {
+  color: var(--ant-primary-hover) !important;
+  border-color: var(--ant-primary-hover) !important;
+  background: var(--ant-primary-bg) !important;
+}
+
+/* ---------- Dark theme overrides (Ant Design dark) ---------- */
+[data-theme="dark"].hamdast-ant-theme .popup-container,
+[data-theme="dark"] .hamdast-ant-theme .popup-container {
+  background: #141414 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .popup-header,
+[data-theme="dark"] .hamdast-ant-theme .popup-header {
+  background: #1f1f1f !important;
+  border-color: #424242 !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .tool-card,
+[data-theme="dark"] .hamdast-ant-theme .tool-card {
+  background: #1f1f1f !important;
+  border-color: #424242 !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .tool-card a,
+[data-theme="dark"].hamdast-ant-theme .header-title,
+[data-theme="dark"].hamdast-ant-theme .header-subtitle,
+[data-theme="dark"] .hamdast-ant-theme .tool-card a,
+[data-theme="dark"] .hamdast-ant-theme .header-title,
+[data-theme="dark"] .hamdast-ant-theme .header-subtitle {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .action-btn,
+[data-theme="dark"] .hamdast-ant-theme .action-btn {
+  background: #303030 !important;
+  border-color: #424242 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .action-btn:hover,
+[data-theme="dark"] .hamdast-ant-theme .action-btn:hover {
+  border-color: var(--ant-primary-hover) !important;
+  color: var(--ant-primary-hover) !important;
+  background: #111d2c !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .quick-settings,
+[data-theme="dark"].hamdast-ant-theme .actions-section,
+[data-theme="dark"].hamdast-ant-theme .support-section,
+[data-theme="dark"] .hamdast-ant-theme .quick-settings,
+[data-theme="dark"] .hamdast-ant-theme .actions-section,
+[data-theme="dark"] .hamdast-ant-theme .support-section {
+  border-color: #424242 !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .profile-section,
+[data-theme="dark"] .hamdast-ant-theme .profile-section {
+  background: #1f1f1f !important;
+  border-color: #424242 !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .support-modal,
+[data-theme="dark"] .hamdast-ant-theme .support-modal {
+  background: #1f1f1f !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .support-modal__text,
+[data-theme="dark"] .hamdast-ant-theme .support-modal__text {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .support-modal__close,
+[data-theme="dark"].hamdast-ant-theme .support-modal__dismiss,
+[data-theme="dark"] .hamdast-ant-theme .support-modal__close,
+[data-theme="dark"] .hamdast-ant-theme .support-modal__dismiss {
+  background: #303030 !important;
+  border-color: #424242 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ========== Options Page (Ant Design layout) ========== */
+.hamdast-ant-theme .ant-options-page,
+body.hamdast-ant-theme .ant-options-page {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--ant-margin-lg);
+  font-family: var(--ant-font-family) !important;
+  font-size: var(--ant-font-size) !important;
+  line-height: var(--ant-line-height) !important;
+  color: var(--ant-color-text) !important;
+  background: var(--ant-color-bg-layout) !important;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.hamdast-ant-theme .ant-options-page h1,
+body.hamdast-ant-theme .ant-options-page h1 {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: var(--ant-color-text) !important;
+  margin: 0 0 var(--ant-margin-lg) 0 !important;
+}
+
+.hamdast-ant-theme .options-section,
+body.hamdast-ant-theme .options-section {
+  margin: 0 auto var(--ant-margin-md);
+  max-width: 760px;
+  padding: var(--ant-margin-md) !important;
+  background: var(--ant-color-bg-container) !important;
+  border: var(--ant-border-width) solid var(--ant-color-border-secondary) !important;
+  border-radius: var(--ant-border-radius-xl) !important;
+  box-shadow: var(--ant-box-shadow) !important;
+}
+
+.hamdast-ant-theme .options-section h2,
+body.hamdast-ant-theme .options-section h2 {
+  font-size: var(--ant-font-size) !important;
+  font-weight: 600 !important;
+  color: var(--ant-color-text) !important;
+  margin: 0 0 var(--ant-margin-md) 0 !important;
+}
+
+.hamdast-ant-theme .form-row,
+body.hamdast-ant-theme .form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--ant-margin-sm);
+  gap: var(--ant-margin-sm);
+}
+
+.hamdast-ant-theme .options-general-grid,
+body.hamdast-ant-theme .options-general-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ant-margin-md);
+}
+
+.hamdast-ant-theme .options-general-grid .options-section,
+body.hamdast-ant-theme .options-general-grid .options-section {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Popup pinned tools list in options */
+.hamdast-ant-theme .popup-pinned-list,
+body.hamdast-ant-theme .popup-pinned-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.hamdast-ant-theme .popup-pinned-item,
+body.hamdast-ant-theme .popup-pinned-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #f3f4f6;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hamdast-ant-theme .popup-pinned-item input[type="checkbox"],
+body.hamdast-ant-theme .popup-pinned-item input[type="checkbox"] {
+  accent-color: #027390;
+}
+
+.hamdast-ant-theme .popup-pinned-item--active,
+body.hamdast-ant-theme .popup-pinned-item--active {
+  background-color: #e0f2fe;
+  border-color: #bae6fd;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+}
+
+.hamdast-ant-theme .options-section--half,
+body.hamdast-ant-theme .options-section--half {
+  grid-column: span 1;
+}
+
+.hamdast-ant-theme .options-section--full,
+body.hamdast-ant-theme .options-section--full,
+.hamdast-ant-theme .options-exchanges-top,
+body.hamdast-ant-theme .options-exchanges-top {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .hamdast-ant-theme .options-general-grid,
+  body.hamdast-ant-theme .options-general-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hamdast-ant-theme .options-exchanges-row--stacked,
+body.hamdast-ant-theme .options-exchanges-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.hamdast-ant-theme .options-exchanges-row--stacked .exchange-link,
+body.hamdast-ant-theme .options-exchanges-row--stacked .exchange-link {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  justify-content: center;
+}
+
+/* ویژه دکمه‌های ثبت‌نام صرافی‌ها در تنظیمات و پاپ‌آپ */
+.hamdast-ant-theme .exchange-link,
+body.hamdast-ant-theme .exchange-link,
+.hamdast-ant-theme .popup-exchanges__links--stacked .action-btn.ant-btn-primary,
+body.hamdast-ant-theme .popup-exchanges__links--stacked .action-btn.ant-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 24px;
+  background: linear-gradient(135deg, #1677ff, #0f9cf5) !important;
+  border-radius: 999px !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 20px rgba(22, 119, 255, 0.25);
+}
+
+.hamdast-ant-theme .exchange-link:hover,
+body.hamdast-ant-theme .exchange-link:hover,
+.hamdast-ant-theme .popup-exchanges__links--stacked .action-btn.ant-btn-primary:hover,
+body.hamdast-ant-theme .popup-exchanges__links--stacked .action-btn.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #4096ff, #18a9ff) !important;
+  box-shadow: 0 12px 24px rgba(22, 119, 255, 0.32);
+}
+
+.hamdast-ant-theme .exchange-icon,
+body.hamdast-ant-theme .exchange-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hamdast-ant-theme .exchange-icon--ir::before,
+body.hamdast-ant-theme .exchange-icon--ir::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: conic-gradient(from 130deg, #16ca94, #0f9cf5, #16ca94);
+}
+
+.hamdast-ant-theme .exchange-icon--global::before,
+body.hamdast-ant-theme .exchange-icon--global::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: conic-gradient(from 130deg, #ffbc42, #ff6b6b, #ffbc42);
+}
+
+/* متن داخل دکمه صرافی: کمی کوچکتر و چندخطی */
+.hamdast-ant-theme .exchange-link span:last-child,
+body.hamdast-ant-theme .exchange-link span:last-child {
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* چیدمان مخصوص دکمه‌های صرافی در صفحه تنظیمات (نه پاپ‌آپ) */
+.hamdast-ant-theme .ant-options-page .options-exchanges-row--stacked,
+body.hamdast-ant-theme .ant-options-page .options-exchanges-row--stacked {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.hamdast-ant-theme .ant-options-page .options-exchanges-row--stacked .exchange-link,
+body.hamdast-ant-theme .ant-options-page .options-exchanges-row--stacked .exchange-link {
+  flex: 0 0 360px;
+  max-width: 360px;
+}
+
+.hamdast-ant-theme .form-row:last-child,
+body.hamdast-ant-theme .form-row:last-child {
+  margin-bottom: 0;
+}
+
+.hamdast-ant-theme .form-label,
+body.hamdast-ant-theme .form-label {
+  flex: 1;
+  font-size: var(--ant-font-size);
+  color: var(--ant-color-text);
+}
+
+.hamdast-ant-theme .options-section select,
+body.hamdast-ant-theme .options-section select {
+  min-height: var(--ant-control-height);
+  padding: 0 11px;
+  font-size: var(--ant-font-size);
+  border: var(--ant-border-width) solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+}
+
+.hamdast-ant-theme .options-section input[type="range"],
+body.hamdast-ant-theme .options-section input[type="range"] {
+  width: 120px;
+}
+
+.hamdast-ant-theme .btn,
+body.hamdast-ant-theme .btn {
+  min-height: var(--ant-control-height);
+  padding: 4px 15px;
+  font-size: var(--ant-font-size);
+  border: var(--ant-border-width) solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hamdast-ant-theme .btn:hover,
+body.hamdast-ant-theme .btn:hover {
+  color: var(--ant-primary-hover);
+  border-color: var(--ant-primary-hover);
+  background: var(--ant-primary-bg);
+}
+
+.hamdast-ant-theme .btn-primary,
+body.hamdast-ant-theme .btn-primary {
+  background: linear-gradient(135deg, #1677ff, #0f9cf5) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 20px rgba(22, 119, 255, 0.25);
+}
+
+.hamdast-ant-theme .btn-primary:hover,
+body.hamdast-ant-theme .btn-primary:hover {
+  background: linear-gradient(135deg, #4096ff, #18a9ff) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 12px 24px rgba(22, 119, 255, 0.32);
+}
+
+.hamdast-ant-theme .support-link,
+body.hamdast-ant-theme .support-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ant-control-height);
+  padding: 4px 15px;
+  font-size: var(--ant-font-size);
+  border-radius: var(--ant-border-radius);
+  background: var(--ant-primary) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  border: 1px solid var(--ant-primary);
+}
+
+.hamdast-ant-theme .support-link:hover,
+body.hamdast-ant-theme .support-link:hover {
+  background: var(--ant-primary-hover) !important;
+  color: #fff !important;
+  border-color: var(--ant-primary-hover);
+}
+
+.hamdast-ant-theme .form-hint,
+body.hamdast-ant-theme .form-hint {
+  font-size: var(--ant-font-size) !important;
+  color: var(--ant-color-text-secondary) !important;
+}
+
+.hamdast-ant-theme .changelog-box,
+body.hamdast-ant-theme .changelog-box {
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: var(--ant-font-size);
+  padding: var(--ant-margin-sm);
+  background: var(--ant-color-bg-layout);
+  border-radius: var(--ant-border-radius);
+  border: 1px solid var(--ant-color-border-secondary);
+}
+
+.hamdast-ant-theme .options-footer,
+body.hamdast-ant-theme .options-footer {
+  margin-top: var(--ant-margin-lg);
+  padding-top: var(--ant-margin-md);
+  border-top: 1px solid var(--ant-color-border-secondary);
+  font-size: var(--ant-font-size);
+  color: var(--ant-color-text-secondary);
+}
+
+.hamdast-ant-theme .options-footer a,
+body.hamdast-ant-theme .options-footer a {
+  color: var(--ant-primary) !important;
+}
+
+.hamdast-ant-theme #perSiteSection,
+body.hamdast-ant-theme #perSiteSection {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hamdast-ant-theme #perSiteList,
+body.hamdast-ant-theme #perSiteList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.hamdast-ant-theme .per-site-row,
+body.hamdast-ant-theme .per-site-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--ant-border-radius);
+  border: 1px solid var(--ant-color-border-secondary);
+  background: var(--ant-color-bg-layout);
+  flex: 1 1 calc(50% - 16px);
+  min-width: 260px;
+}
+
+.hamdast-ant-theme .per-site-row select,
+body.hamdast-ant-theme .per-site-row select {
+  width: 220px;
+  min-width: 200px;
+}
+
+.hamdast-ant-theme .per-site-header,
+body.hamdast-ant-theme .per-site-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.hamdast-ant-theme .per-site-icon,
+body.hamdast-ant-theme .per-site-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.hamdast-ant-theme .per-site-icon--initial,
+body.hamdast-ant-theme .per-site-icon--initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ant-color-bg-container);
+  border: 1px solid var(--ant-color-border-secondary);
+  font-size: 11px;
+}
+
+/* Options dark theme */
+[data-theme="dark"].hamdast-ant-theme .ant-options-page,
+[data-theme="dark"] .hamdast-ant-theme .ant-options-page {
+  background: #141414 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .options-section,
+[data-theme="dark"] .hamdast-ant-theme .options-section {
+  background: #1f1f1f !important;
+  border-color: #424242 !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .options-section h2,
+[data-theme="dark"].hamdast-ant-theme .form-label,
+[data-theme="dark"] .hamdast-ant-theme .options-section h2,
+[data-theme="dark"] .hamdast-ant-theme .form-label {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .options-footer,
+[data-theme="dark"] .hamdast-ant-theme .options-footer {
+  border-color: #424242 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .changelog-box,
+[data-theme="dark"] .hamdast-ant-theme .form-hint,
+[data-theme="dark"] .hamdast-ant-theme .changelog-box,
+[data-theme="dark"] .hamdast-ant-theme .form-hint {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .options-footer a,
+[data-theme="dark"] .hamdast-ant-theme .options-footer a {
+  color: var(--ant-primary-hover) !important;
+}
+
+[data-theme="dark"].hamdast-ant-theme .support-link,
+[data-theme="dark"] .hamdast-ant-theme .support-link {
+  background: var(--ant-primary) !important;
+  color: #fff !important;
+  border-color: var(--ant-primary);
+}
+
+[data-theme="dark"].hamdast-ant-theme .options-section select,
+[data-theme="dark"].hamdast-ant-theme .btn,
+[data-theme="dark"] .hamdast-ant-theme .options-section select,
+[data-theme="dark"] .hamdast-ant-theme .btn {
+  background: #303030 !important;
+  border-color: #424242 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ---------- Stable dark UI overrides ---------- */
+body[data-theme="dark"].hamdast-ant-theme,
+[data-theme="dark"] .hamdast-ant-theme {
+  --ant-primary: #38bdf8;
+  --ant-primary-hover: #7dd3fc;
+  --ant-primary-active: #0ea5e9;
+  --ant-primary-bg: #082f49;
+  --ant-color-text: #e6eef8;
+  --ant-color-text-secondary: #a7b4c5;
+  --ant-color-border: #3a4658;
+  --ant-color-border-secondary: #2b3545;
+  --ant-color-bg-container: #182231;
+  --ant-color-bg-layout: #0e1623;
+  --ant-color-bg-elevated: #202b3a;
+  --ant-box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  --ant-box-shadow-secondary: 0 16px 38px rgba(0, 0, 0, 0.34);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12), transparent 28rem),
+    linear-gradient(135deg, #0b1220 0%, #111c2d 52%, #0b1220 100%) !important;
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .popup-container,
+body[data-theme="dark"].hamdast-ant-theme .ant-options-page,
+body[data-theme="dark"].hamdast-ant-theme .options-page {
+  background: var(--ant-color-bg-layout) !important;
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .popup-header,
+body[data-theme="dark"].hamdast-ant-theme .tool-card,
+body[data-theme="dark"].hamdast-ant-theme .profile-section,
+body[data-theme="dark"].hamdast-ant-theme .options-section,
+body[data-theme="dark"].hamdast-ant-theme .per-site-row,
+body[data-theme="dark"].hamdast-ant-theme .changelog-box,
+body[data-theme="dark"].hamdast-ant-theme .options-footer,
+body[data-theme="dark"].hamdast-ant-theme .quick-settings,
+body[data-theme="dark"].hamdast-ant-theme .actions-section,
+body[data-theme="dark"].hamdast-ant-theme .support-modal {
+  background: var(--ant-color-bg-container) !important;
+  border-color: var(--ant-color-border-secondary) !important;
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .popup-header {
+  background: linear-gradient(180deg, #1b2636 0%, #162130 100%) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .header-title,
+body[data-theme="dark"].hamdast-ant-theme .profile-name,
+body[data-theme="dark"].hamdast-ant-theme .options-page h1,
+body[data-theme="dark"].hamdast-ant-theme .ant-options-page h1,
+body[data-theme="dark"].hamdast-ant-theme .options-section h2,
+body[data-theme="dark"].hamdast-ant-theme .form-label,
+body[data-theme="dark"].hamdast-ant-theme .tool-card a,
+body[data-theme="dark"].hamdast-ant-theme .popup-pinned-item span,
+body[data-theme="dark"].hamdast-ant-theme .per-site-row span,
+body[data-theme="dark"].hamdast-ant-theme label {
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .header-subtitle,
+body[data-theme="dark"].hamdast-ant-theme .profile-title,
+body[data-theme="dark"].hamdast-ant-theme .form-hint,
+body[data-theme="dark"].hamdast-ant-theme .options-footer,
+body[data-theme="dark"].hamdast-ant-theme .changelog-box li,
+body[data-theme="dark"].hamdast-ant-theme .tools-more__summary,
+body[data-theme="dark"].hamdast-ant-theme .support-modal__text {
+  color: var(--ant-color-text-secondary) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .tool-card:hover,
+body[data-theme="dark"].hamdast-ant-theme .popup-pinned-item:hover,
+body[data-theme="dark"].hamdast-ant-theme .per-site-row:hover {
+  background: var(--ant-color-bg-elevated) !important;
+  border-color: var(--ant-primary) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .action-btn,
+body[data-theme="dark"].hamdast-ant-theme .btn,
+body[data-theme="dark"].hamdast-ant-theme .btn-secondary,
+body[data-theme="dark"].hamdast-ant-theme .options-tab-btn,
+body[data-theme="dark"].hamdast-ant-theme .support-modal__close,
+body[data-theme="dark"].hamdast-ant-theme .support-modal__dismiss,
+body[data-theme="dark"].hamdast-ant-theme select,
+body[data-theme="dark"].hamdast-ant-theme input[type="text"],
+body[data-theme="dark"].hamdast-ant-theme input[type="number"] {
+  background: #202b3a !important;
+  border: 1px solid var(--ant-color-border) !important;
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .action-btn:hover,
+body[data-theme="dark"].hamdast-ant-theme .btn:hover,
+body[data-theme="dark"].hamdast-ant-theme .options-tab-btn:hover,
+body[data-theme="dark"].hamdast-ant-theme .support-modal__close:hover,
+body[data-theme="dark"].hamdast-ant-theme .support-modal__dismiss:hover {
+  background: #26364a !important;
+  border-color: var(--ant-primary-hover) !important;
+  color: #f2f8ff !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .btn-primary,
+body[data-theme="dark"].hamdast-ant-theme .options-tab-btn.is-active,
+body[data-theme="dark"].hamdast-ant-theme .popup-pinned-item--active,
+body[data-theme="dark"].hamdast-ant-theme .support-modal__btn {
+  background: #0e7490 !important;
+  border-color: #22d3ee !important;
+  color: #f2fbff !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .btn-primary *,
+body[data-theme="dark"].hamdast-ant-theme .options-tab-btn.is-active *,
+body[data-theme="dark"].hamdast-ant-theme .popup-pinned-item--active * {
+  color: #f2fbff !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme select option {
+  background: #182231 !important;
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme input[type="range"] {
+  accent-color: var(--ant-primary) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme input[type="checkbox"] {
+  accent-color: var(--ant-primary-active) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .range-value,
+body[data-theme="dark"].hamdast-ant-theme .per-site-icon--initial {
+  background: #0f1a29 !important;
+  border-color: var(--ant-color-border) !important;
+  color: var(--ant-color-text) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .tools-more,
+body[data-theme="dark"].hamdast-ant-theme .options-tabs {
+  border-color: var(--ant-color-border-secondary) !important;
+}
+
+body[data-theme="dark"].hamdast-ant-theme .tools-more__summary {
+  background: #182231 !important;
+  border: 1px solid var(--ant-color-border-secondary) !important;
+}

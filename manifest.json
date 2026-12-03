@@ -1,0 +1,156 @@
+{
+  "manifest_version": 3,
+  "name": "احول - تغيير وتصحيح اتجاه العربي في نماذج الذكاء الاصطناعي",
+  "short_name": "احول",
+  "version": "1.3.0",
+  "description": "احول - تطبيق ذكي لتعريب الخطوط وتصحيح اتجاه النصوص العربية في محادثات الذكاء الاصطناعي (ChatGPT، Claude، Gemini، Copilot) باستخدام التعرف الذكي والتصحيح الآني",
+  "author": "يحيى - yehia.moh@gmail.com",
+  "icons": {
+    "16": "assets/image/hamdast/icon-16.png",
+    "32": "assets/image/hamdast/icon-32.png",
+    "48": "assets/image/hamdast/icon-48.png",
+    "128": "assets/image/hamdast/icon-128.png"
+  },
+  "permissions": ["storage", "contextMenus", "commands"],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://www.chat.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://copilot.microsoft.com/*",
+    "https://www.copilot.microsoft.com/*",
+    "https://gemini.google.com/*",
+    "https://www.gemini.google.com/*",
+    "https://perplexity.ai/*",
+    "https://www.perplexity.ai/*",
+    "https://poe.com/*",
+    "https://aistudio.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://grok.com/*",
+    "https://chat.z.ai/*",
+    "https://z.ai/*",
+    "https://chat.deepseek.com/*",
+    "https://qwen.ai/*",
+    "https://www.qwen.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://manus.im/*",
+    "https://www.manus.im/*",
+    "https://manus.is/*",
+    "https://www.manus.is/*",
+    "https://www.bing.com/*",
+    "https://mistral.ai/*",
+    "https://huggingface.co/*",
+    "https://cohere.com/*",
+    "https://muse.ai/*",
+    "https://*.muse.ai/*",
+    "https://meta.ai/*",
+    "https://*.meta.ai/*"
+  ],
+  "background": {
+    "service_worker": "assets/js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        
+        "https://chat.openai.com/*",
+        "https://www.chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.copilot.microsoft.com/*",
+        "https://gemini.google.com/*",
+        "https://www.gemini.google.com/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://poe.com/*",
+        "https://aistudio.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://grok.com/*",
+        "https://chat.z.ai/*",
+        "https://z.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://qwen.ai/*",
+        "https://www.qwen.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://manus.im/*",
+        "https://www.manus.im/*",
+        "https://manus.is/*",
+        "https://www.manus.is/*",
+        "https://www.bing.com/*",
+        "https://mistral.ai/*",
+        "https://huggingface.co/*",
+        "https://cohere.com/*",
+        "https://muse.ai/*",
+        "https://*.muse.ai/*",
+        "https://meta.ai/*",
+        "https://*.meta.ai/*"
+      ],
+      "js": [
+        "assets/js/bidi-engine.js",
+        "assets/js/content.js"
+      ],
+      "css": ["assets/css/output.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "احول - تعريب وتصحيح الاتجاه"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {},
+    "toggle_site": {
+      "suggested_key": { "default": "Ctrl+Shift+H", "mac": "Command+Shift+H" },
+      "description": "احول: تفعيل/إيقاف لهذا الموقع"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/css/output.css",
+        "assets/font/*.woff2",
+        "assets/font/*.woff",
+        "assets/font/*.ttf",
+        "assets/image/*"
+      ],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://www.chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.copilot.microsoft.com/*",
+        "https://gemini.google.com/*",
+        "https://perplexity.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://poe.com/*",
+        "https://aistudio.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://grok.com/*",
+        "https://chat.z.ai/*",
+        "https://z.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://qwen.ai/*",
+        "https://www.qwen.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://manus.im/*",
+        "https://www.manus.im/*",
+        "https://manus.is/*",
+        "https://www.manus.is/*",
+        "https://www.bing.com/*",
+        "https://mistral.ai/*",
+        "https://huggingface.co/*",
+        "https://cohere.com/*",
+        "https://muse.ai/*",
+        "https://*.muse.ai/*",
+        "https://meta.ai/*",
+        "https://*.meta.ai/*"
+      ]
+    }
+  ]
+}
