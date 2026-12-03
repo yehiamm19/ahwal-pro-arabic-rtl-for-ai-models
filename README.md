@@ -15,6 +15,10 @@
 
 [🇸🇦 الشرح بالعربية](#العربية) • [🇬🇧 English Documentation](#english) • [⚡ التثبيت السريع](#التثبيت-في-المتصفح--installation)
 
+<div>
+  <h1>حمل الاضافة الان</h1>
+  <a href="https://github.com/yehiamm19/ahwal-pro-arabic-rtl-for-ai-models/releases/download/v3/-.RTL.ai.models.-.by.yehia.zip" target="_blank"><img src="https://img.magnific.com/premium-psd/red-glossy-download-button-web-interface_156937-1960.jpg?semt=ais_hybrid&w=740&q=80"></img></a>
+</div>
 </div>
 
 ---
