@@ -137,8 +137,4 @@ node scripts/verify-extension.mjs
 
 ---
 
-<div align="center">
-  <strong>تم التطوير بواسطة يحيى (Yehia)</strong> • <code>yehia.moh@gmail.com</code>
-</div>
-
 </div>
