@@ -17,7 +17,7 @@
 
 <div>
   <h1>حمل الاضافة الان</h1>
-  <a href="https://github.com/yehiamm19/ahwal-pro-arabic-rtl-for-ai-models/releases/download/v3/-.RTL.ai.models.-.by.yehia.zip" target="_blank"><img src="https://img.magnific.com/premium-psd/red-glossy-download-button-web-interface_156937-1960.jpg?semt=ais_hybrid&w=740&q=80"></img></a>
+  <a href="https://github.com/yehiamm19/ahwal-pro-arabic-rtl-for-ai-models/releases/download/v3/-.RTL.ai.models.-.by.yehia.zip" target="_blank"><img src="https://static.vecteezy.com/system/resources/thumbnails/065/979/256/small_2x/download-button-blue-icon-free-png.png"></img></a>
 </div>
 </div>
 
